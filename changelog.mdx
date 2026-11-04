@@ -1,0 +1,186 @@
+---
+title: Changelog
+description: Review recent updates, improvements, and fixes in Hideouts. This page helps users track new capabilities and changes across releases.
+---
+
+## Overview
+
+This changelog gives you a clear view of recent Hideouts updates, including new capabilities, reliability improvements, security fixes, and migration notes. It is designed as a starter kit template, so you can adapt the entries to match your release process.
+
+<Callout kind="info">
+
+Use this page to summarize what changed, why it matters, and whether any action is required from your users.
+
+</Callout>
+
+## Recent updates
+
+<Update label="2026-10-18" description="v1.4.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added a unified release summary format for product and engineering updates.
+- Added support for richer change categories so you can group entries by feature, fix, and security update.
+- Added a sample migration section to help readers understand upgrade impact faster.
+
+## Improvements
+
+- Improved changelog readability with shorter, task-focused bullets.
+- Simplified release notes so teams can scan updates in under a minute.
+- Updated wording to make the page easier to customize for your own product.
+
+## Bug Fixes
+
+- Fixed inconsistent heading structure in older starter content.
+- Corrected example metadata so it renders consistently across documentation builds.
+
+</Update>
+
+<Update label="2026-09-12" description="v1.3.0" tags={["security", "bugfix"]}>
+
+## Security and reliability
+
+- Tightened example guidance around safe placeholder values.
+- Added clearer language for documenting changes that affect sensitive workflows.
+- Improved the clarity of notes about security-related maintenance releases.
+
+## Bug Fixes
+
+- Fixed a formatting issue that could make release dates harder to compare.
+- Resolved a content mismatch between overview text and update sections.
+- Cleaned up sample copy so it reads as a neutral documentation template.
+
+## Migration Notes
+
+- If you maintain your own release notes, keep the same date format for every entry.
+- If you rename sections, preserve a consistent pattern across releases so users can scan quickly.
+
+</Update>
+
+<Update label="2026-08-01" description="v1.2.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Added a more compact release layout for faster review.
+- Added optional categorization guidance for teams that ship frequently.
+- Added an example structure that works well for monthly and quarterly release cycles.
+
+## Breaking Changes
+
+- Standardized the changelog format so each entry uses the same section pattern.
+- Moved detailed migration guidance into its own subsection to reduce clutter.
+
+## Migration Notes
+
+- Review older entries and align them with the current release structure.
+- Update any internal references that depend on the previous changelog layout.
+
+</Update>
+
+## How to write a good changelog entry
+
+<Steps>
+  <Step title="Summarize the release" icon="book-open">
+  
+  Start with the version, the date, and a short sentence that explains the release at a high level.
+  
+  </Step>
+  <Step title="Group changes" icon="settings">
+  
+  Organize the entry into sections such as New Features, Improvements, Bug Fixes, and Migration Notes.
+  
+  </Step>
+  <Step title="Call out action items" icon="alert-triangle">
+  
+  Tell readers whether they need to update settings, migrate data, or review a breaking change.
+  
+  </Step>
+</Steps>
+
+## Release note patterns
+
+<Tabs>
+  <Tab title="Feature release" icon="zap">
+
+Include the user-visible changes first, then add implementation details if they help readers understand the update.
+
+  </Tab>
+  <Tab title="Maintenance release" icon="shield">
+
+Lead with stability improvements, followed by targeted fixes and any follow-up actions.
+
+  </Tab>
+  <Tab title="Breaking release" icon="x-circle">
+
+State what changed, what users need to do, and how to migrate without surprises.
+
+  </Tab>
+</Tabs>
+
+## Example entry format
+
+<CodeGroup tabs="Markdown,JSON">
+  ```markdown
+## 2026-10-18 — v1.4.0
+
+### New Features
+- Added release summaries
+- Added migration guidance
+
+### Improvements
+- Simplified changelog structure
+- Improved scanability
+
+### Bug Fixes
+- Fixed heading inconsistencies
+- Corrected sample metadata
+  ```
+  ```json
+{
+  "date": "2026-10-18",
+  "version": "v1.4.0",
+  "tags": ["feature", "improvement"],
+  "sections": ["New Features", "Improvements", "Bug Fixes"]
+}
+  ```
+</CodeGroup>
+
+## Notes for maintainers
+
+<Callout kind="tip">
+
+Keep entries concise, use consistent dates, and write for people who need to understand impact quickly.
+
+</Callout>
+
+<Expandable title="What should I include in every release?" default-open="false">
+
+Include the version, release date, a short summary, user-facing changes, and any migration steps that apply.
+
+</Expandable>
+
+<Expandable title="How many updates should I show here?" default-open="false">
+
+Most teams show the 2 to 3 most recent releases on the page, then link to a longer archive if needed.
+
+</Expandable>
+
+## Next steps
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+  
+  Set up your documentation workflow and publish your first page.
+  
+  </Card>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+  
+  Review the starter structure and adapt it to your team.
+  
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+  
+  Learn how to document access and security requirements.
+  
+  </Card>
+</Columns>

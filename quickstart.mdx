@@ -1,0 +1,187 @@
+---
+title: Quickstart
+description: Set up Hideouts and run your first workflow in just a few minutes. Learn the fastest path from installation to inspecting a device or capturing evidence.
+---
+## Overview
+
+Hideouts helps you move from setup to your first observation quickly. This starter page shows the shortest path to installing the app, connecting a Mac or iPhone, and running a safe first workflow.
+
+Use it as a template: replace the sample commands, checks, and screenshots with the exact steps your team supports.
+
+<Callout kind="info">
+
+Before you begin, make sure you have a Mac with current system updates, a USB cable, and a device you are allowed to inspect. If you plan to collect evidence, confirm that you have permission first.
+
+</Callout>
+
+## What you need
+
+<Columns cols={3}>
+  <Card title="A supported Mac" icon="apple" href="#system-requirements">
+    Use a Mac with enough free disk space for logs, device backups, and captured artifacts.
+  </Card>
+  <Card title="A trusted device" icon="shield" href="#connect-a-device">
+    Connect only devices you own or are authorized to test.
+  </Card>
+  <Card title="Hideouts installed" icon="download" href="#install-and-launch">
+    Install the app, then open it once so macOS can finish any first-run prompts.
+  </Card>
+</Columns>
+
+### System requirements
+
+You can adapt these checks to your environment, but a good baseline is:
+
+| Item | Recommended minimum |
+|------|---------------------|
+| macOS | Recent supported release |
+| Storage | 10 GB free for logs and captures |
+| Connection | USB cable or approved wireless workflow |
+| Permissions | Access to the device and its diagnostics |
+
+If your workflow depends on packet capture or backups, give yourself extra space. Evidence files grow quickly, especially when you collect logs and app data together.
+
+## Install and launch
+
+Use the installation method that fits your team. The examples below are intentionally generic so you can swap in your own package name or deployment tool.
+
+<Tabs>
+  <Tab title="macOS" icon="apple">
+
+    ```bash
+    brew install hideouts
+    open -a Hideouts
+    ```
+
+    If you distribute the app as a signed package, replace the install command with your preferred deployment process.
+
+  </Tab>
+  <Tab title="Direct download" icon="download">
+
+    ```bash
+    curl -L -o Hideouts.dmg https://docs.example.com/downloads/Hideouts.dmg
+    hdiutil attach Hideouts.dmg
+    cp -R /Volumes/Hideouts/Hideouts.app /Applications/
+    open /Applications/Hideouts.app
+    ```
+
+    Use this path when you want a simple manual install without package management.
+
+  </Tab>
+  <Tab title="Managed rollout" icon="settings">
+
+    ```bash
+    sudo installer -pkg Hideouts.pkg -target /
+    open -a Hideouts
+    ```
+
+    This works well for internal pilots where you control updates and configuration centrally.
+
+  </Tab>
+</Tabs>
+
+## Run your first workflow
+
+<Steps>
+  <Step title="Open Hideouts" icon="rocket">
+
+    Launch the app and wait for the workspace view to load. If macOS asks for permission to access files, the network, or connected devices, allow only what your workflow needs.
+
+  </Step>
+  <Step title="Connect a device" icon="cable">
+
+    Attach your Mac or iPhone with a trusted cable, then confirm that the device appears in the app. If the device does not show up, re-check the cable, trust prompt, and any local security settings.
+
+  </Step>
+  <Step title="Choose a workflow" icon="check-circle">
+
+    Start with a low-risk task such as viewing device info, collecting logs, or verifying a code-signing detail. Keep the first run simple so you can confirm that your setup works end to end.
+
+  </Step>
+  <Step title="Review the result" icon="book-open">
+
+    Save the output, note any warnings, and confirm that the data matches the device you connected. If you are building an evidence trail, record the time, device name, and operator name in your notes.
+
+  </Step>
+</Steps>
+
+### Example command flow
+
+Use a workflow like this to validate your environment before you move on to deeper tasks:
+
+<CodeGroup tabs="bash,Python">
+  ```bash
+  hideouts device list
+  hideouts device info --id "00008110-001234561234801E"
+  hideouts logs stream --device "00008110-001234561234801E" --duration 60
+  ```
+
+  ```python
+  from hideouts import Client
+
+  client = Client()
+  device = client.devices.get("00008110-001234561234801E")
+  print(device.name)
+  print(device.model)
+  ```
+
+</CodeGroup>
+
+## Safety prompts and confirmations
+
+Hideouts should make you stop before you do anything sensitive. Treat every confirmation as a chance to verify the target device, the command you are about to run, and the scope of the data you will collect.
+
+<Callout kind="tip">
+
+A good habit is to read the prompt out loud before you continue. That reduces mistakes when you are moving quickly or switching between multiple devices.
+
+</Callout>
+
+Common prompts to watch for:
+
+- Device pairing or trust requests
+- Backup and export confirmations
+- Packet capture consent
+- Log collection warnings
+- File overwrite prompts
+
+## Platform notes
+
+<Tabs>
+  <Tab title="Mac on USB" icon="apple">
+
+    Use USB for the most reliable first connection. It is easier to verify trust prompts, power state, and pairing status when you keep the path simple.
+
+  </Tab>
+  <Tab title="iPhone" icon="monitor">
+
+    Unlock the phone, confirm trust if prompted, and keep the screen awake during your first run. This helps avoid connection drops while the app enumerates the device.
+
+  </Tab>
+  <Tab title="Evidence workflow" icon="shield">
+
+    Create a case folder before you start, store exports in a predictable location, and keep a short text log of what you collected.
+
+  </Tab>
+</Tabs>
+
+## Next steps
+
+Once your first run succeeds, you can expand into more advanced workflows such as packet capture, Unified Log review, backup inspection, or app analysis. Build one repeatable path first, then customize it for your environment.
+
+<Columns cols={2}>
+  <Card title="Explore workflows" icon="arrow-right" href="/introduction" horizontal>
+    Learn how to organize tools, research notes, and evidence into a repeatable process.
+  </Card>
+  <Card title="Review changes" icon="book-open" href="/changelog" horizontal>
+    Check recent updates before you standardize your setup.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting tips" default-open="false">
+
+If the device does not appear, try a new cable, reconnect the device, and reopen the app. If the first prompt failed, close the workflow and start again from the beginning rather than skipping steps.
+
+Common fixes include restarting the Mac, confirming device trust, and checking for OS updates that may affect connectivity.
+
+</Expandable>

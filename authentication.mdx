@@ -1,0 +1,201 @@
+---
+title: Permissions and Device Trust
+description: Understand the permissions Hideouts needs to interact with Apple devices and system data. Learn how trust, pairing, and consent work before any sensitive operation.
+---
+
+## Overview
+
+Hideouts helps you inspect Apple devices and system data with a strong bias toward consent and visibility. Before you run a sensitive action, you should understand which permission gates apply, why they matter, and what the app will ask you to approve.
+
+This starter kit page gives you a generic structure you can customize for your product. It focuses on trust, pairing, privacy permissions, developer access, and typed confirmation for risky operations.
+
+<Callout kind="info">
+
+Hideouts is designed to make device access explicit. If an action can affect a Mac or iPhone, expect a confirmation step before it runs.
+
+</Callout>
+
+## Core trust model
+
+Hideouts uses three layers of trust:
+
+1. **Device pairing and trust** for communication with an iPhone or iPad.
+2. **macOS privacy permissions** for reading protected local data or system events.
+3. **Typed confirmation** for destructive or high-impact actions.
+
+These layers keep routine inspection separate from operations that could change a device or expose sensitive information. You should only grant the minimum access needed for the task you want to perform.
+
+<Columns cols={3}>
+  <Card title="Pairing" icon="lock" href="#device-pairing-and-trust">
+    Establishes a trusted connection with an Apple device before diagnostics start.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#macos-privacy-permissions">
+    Grants access to local system data with standard macOS consent prompts.
+  </Card>
+  <Card title="Confirmation" icon="check-circle" href="#typed-confirmation-prompts">
+    Adds a typed safety check before risky operations run.
+  </Card>
+</Columns>
+
+## Permission and access flow
+
+Use this flow to explain the typical sequence a user follows before a sensitive action.
+
+```mermaid
+graph LR
+    A[Connect device] --> B[Confirm trust]
+    B --> C[Grant permissions]
+    C --> D[Review action]
+    D --> E[Run operation]
+```
+
+### Typical sequence
+
+<Steps>
+  <Step title="Connect the device" icon="link">
+    Attach the Mac or iPhone and let Hideouts detect it. If the device has not been trusted before, you will see a pairing prompt.
+  </Step>
+  <Step title="Review requested access" icon="shield">
+    Check whether the workflow needs device pairing, disk access, accessibility permission, or developer mode access.
+  </Step>
+  <Step title="Confirm the action" icon="check-circle">
+    For sensitive operations, type the requested phrase or device name before the tool continues.
+  </Step>
+  <Step title="Verify the result" icon="search">
+    Review logs, evidence, or exported output to make sure the operation completed as expected.
+  </Step>
+</Steps>
+
+## Platform-specific permissions
+
+Different tasks require different permission sets. Use the tabs below to describe what users should expect on each platform.
+
+<Tabs>
+  <Tab title="macOS" icon="apple">
+
+    On macOS, Hideouts may request permissions such as Accessibility, Full Disk Access, Screen Recording, or Files and Folders access depending on the feature you use.
+
+    The app should explain why each permission is needed before you open System Settings. Users should be able to continue with limited access when possible.
+
+  </Tab>
+  <Tab title="iPhone and iPad" icon="monitor">
+
+    On iPhone and iPad, trust depends on pairing and the device state. Some workflows also require Developer Mode or a connected session through supported Apple tooling.
+
+    When developer access is required, tell the user which setting or pairing step comes next, and avoid requesting more access than the task needs.
+
+  </Tab>
+  <Tab title="Security research workflows" icon="database">
+
+    Research-oriented workflows often touch logs, packet captures, or diagnostic output. Those tasks should clearly state what data is collected and whether it stays local.
+
+    If you export evidence, name the destination and summarize what is included before the export begins.
+
+  </Tab>
+</Tabs>
+
+## Example configuration
+
+The example below shows a simple consent-focused workflow configuration. Adapt the labels and messaging to match your product language.
+
+<CodeGroup tabs="TypeScript,JSON">
+  ```typescript
+  export const deviceTrustFlow = {
+    device: "iPhone 15 Pro",
+    requiresPairing: true,
+    permissions: [
+      "Accessibility",
+      "Full Disk Access",
+      "Developer Mode"
+    ],
+    confirmation: {
+      enabled: true,
+      prompt: "Type iPhone 15 Pro to continue"
+    }
+  };
+  ```
+  ```json
+  {
+    "device": "iPhone 15 Pro",
+    "requiresPairing": true,
+    "permissions": [
+      "Accessibility",
+      "Full Disk Access",
+      "Developer Mode"
+    ],
+    "confirmation": {
+      "enabled": true,
+      "prompt": "Type iPhone 15 Pro to continue"
+    }
+  }
+  ```
+</CodeGroup>
+
+## Typed confirmation prompts
+
+Typed confirmation reduces mistakes when an action could modify a device, collect evidence, or reveal sensitive data. The prompt should be specific enough that the user can tell what they are approving.
+
+Use a short phrase that is easy to recognize but hard to guess accidentally. For example, ask the user to type the device name, the operation name, or a short approval phrase.
+
+<Callout kind="tip">
+
+A good confirmation prompt is specific, visible, and unambiguous. A bad prompt is generic, like "Are you sure?"
+
+</Callout>
+
+### Safe prompt examples
+
+| Action | Suggested confirmation text |
+| --- | --- |
+| Start packet capture | `type packet capture to continue` |
+| Export device evidence | `type export evidence to continue` |
+| Remove paired device record | `type remove pairing to continue` |
+| Enable a risky diagnostic mode | `type enable diagnostics to continue` |
+
+## Risky action safeguards
+
+Hideouts should treat the following actions as high risk:
+
+- Removing trust records or pairing records
+- Starting a capture that may include sensitive traffic
+- Exporting logs or evidence bundles
+- Changing developer or security settings on a device
+- Running commands that can alter device state
+
+If an action is risky, explain the impact before the user proceeds. You should also show the scope of the change, whether the action is reversible, and where the output goes.
+
+<Expandable title="Advanced safeguard patterns" default-open="false">
+
+You can strengthen confirmations in a few ways:
+
+- Require the user to re-enter the device name.
+- Show a summary of the exact data that will be accessed.
+- Add a time-limited approval window for long-running tasks.
+- Log the confirmation event for later review.
+
+These patterns are especially useful when you work with evidence, diagnostics, or any workflow that touches multiple devices.
+
+</Expandable>
+
+## Security checklist
+
+Before you ship a workflow, confirm that it answers these questions:
+
+- Does the user know what data will be accessed?
+- Does the user understand why each permission is needed?
+- Can the user stop the operation before it starts?
+- Does the prompt clearly describe the risk?
+- Is the action limited to the minimum required scope?
+
+## Next steps
+
+If you are adapting this starter page, replace the generic examples with your own device labels, permission names, and approval text. Keep the tone clear and factual, and always tell the user what Hideouts is about to do before it does it.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="book-open" href="/quickstart" horizontal>
+    Learn the basic setup flow and run your first trusted connection.
+  </Card>
+  <Card title="Introduction" icon="arrow-right" href="/introduction" horizontal>
+    Review the product overview and documentation structure.
+  </Card>
+</Columns>

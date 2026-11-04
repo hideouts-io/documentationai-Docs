@@ -1,0 +1,218 @@
+---
+title: Evidence Capture and Preservation
+description: Learn how to collect, hash, and preserve device data in a defensible way. This page covers evidence cases, manifests, and integrity checks for repeatable workflows.
+---
+
+## Overview
+
+Evidence capture is the process of collecting device artifacts in a way that you can explain, repeat, and defend later. In Hideouts, you use this workflow to preserve what you observed, record how you collected it, and prove that the files did not change after export.
+
+This starter kit is intentionally generic so you can adapt it to your own devices, tools, and review process. The examples below focus on evidence cases, SHA-256 manifests, coverage states, chain of custody basics, and exporting preserved artifacts.
+
+<Callout kind="info">
+  Treat every export as if it may be reviewed later. The goal is not just to save files, but to preserve context, integrity, and traceability.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Evidence Cases" icon="folder-open" href="#evidence-cases">
+    Organize related artifacts into a single preserved package.
+  </Card>
+  <Card title="SHA-256 Manifests" icon="shield" href="#sha-256-manifests">
+    Record hashes so you can verify files after export.
+  </Card>
+  <Card title="Coverage States" icon="bar-chart" href="#coverage-states">
+    Track what you collected, what you skipped, and what needs review.
+  </Card>
+  <Card title="Exporting Artifacts" icon="download" href="#exporting-preserved-artifacts">
+    Share a defensible bundle with clear metadata.
+  </Card>
+</Columns>
+
+## Evidence cases
+
+An evidence case is a container for related device data, notes, and integrity records. You create one case per incident, device, investigation, or research session depending on your workflow. Keep the scope narrow enough that someone else can understand what belongs in the case.
+
+A useful case usually includes a case ID, a short summary, timestamps, and a list of collected artifacts. You can also add reviewer notes, collection source, and any exclusions that explain why certain data is missing.
+
+### Recommended case fields
+
+| Field | Purpose |
+|------|---------|
+| Case ID | Unique identifier for the preserved bundle |
+| Collector | Person or process that created the case |
+| Device label | Human-readable device name |
+| Collection time | When the evidence was captured |
+| Notes | Short explanation of the context |
+| Integrity status | Whether hashes were generated and verified |
+
+### Example case record
+
+```json
+{
+  "case_id": "CASE-2026-0042",
+  "collector": "Hideouts evidence workflow",
+  "device_label": "Maya's iPhone",
+  "collection_time": "2026-11-04T14:25:00Z",
+  "integrity_status": "verified",
+  "artifacts": [
+    "unified-logs.txt",
+    "device-info.json",
+    "packet-capture.pcapng",
+    "evidence-manifest.sha256"
+  ]
+}
+```
+
+## Workflow
+
+Use a repeatable sequence every time you preserve evidence. That makes your process easier to audit and reduces mistakes when you work under time pressure.
+
+<Steps>
+  <Step title="Create a case" icon="folder-plus">
+    Give the evidence bundle a unique case ID, then add the device label, date, and scope notes.
+  </Step>
+  <Step title="Collect artifacts" icon="download">
+    Export only the files that are relevant to the case, such as logs, reports, packet captures, or device metadata.
+  </Step>
+  <Step title="Generate hashes" icon="shield">
+    Create a SHA-256 manifest for every exported file so you can verify integrity later.
+  </Step>
+  <Step title="Review coverage" icon="bar-chart">
+    Mark which artifacts are complete, partial, or intentionally omitted.
+  </Step>
+  <Step title="Preserve and export" icon="package">
+    Store the case in a durable format and export it to a controlled location.
+  </Step>
+</Steps>
+
+## SHA-256 manifests
+
+A SHA-256 manifest records the cryptographic hash of each file in your evidence bundle. If a single byte changes, the hash changes too. That gives you a simple integrity check for later review.
+
+Use a manifest whenever you export preserved artifacts. Keep the manifest in the same bundle as the files it describes, and sign or store it in a controlled location if your process requires stronger verification.
+
+<CodeGroup tabs="macOS,Python,Shell">
+  ```bash
+  shasum -a 256 unified-logs.txt device-info.json packet-capture.pcapng > evidence-manifest.sha256
+  ```
+
+  ```python
+  import hashlib
+  from pathlib import Path
+
+  files = ["unified-logs.txt", "device-info.json", "packet-capture.pcapng"]
+
+  with open("evidence-manifest.sha256", "w", encoding="utf-8") as manifest:
+      for name in files:
+          digest = hashlib.sha256(Path(name).read_bytes()).hexdigest()
+          manifest.write(f"{digest}  {name}\n")
+  ```
+
+  ```bash
+  python3 - <<'PY'
+  import hashlib
+  from pathlib import Path
+
+  files = ["unified-logs.txt", "device-info.json", "packet-capture.pcapng"]
+
+  for name in files:
+      digest = hashlib.sha256(Path(name).read_bytes()).hexdigest()
+      print(f"{digest}  {name}")
+  PY
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Keep file names stable after hashing. If you rename or edit a file, generate a new manifest so the record stays accurate.
+</Callout>
+
+## Coverage states
+
+Coverage states help you describe what the collection captured. You do not need a complex scoring system; you only need a clear, consistent way to explain the result.
+
+Use a simple set of labels such as complete, partial, and missing. You can also add a note when a source was unavailable, protected, or outside the scope of the case. That makes your report easier to read and reduces confusion during review.
+
+<Tabs>
+  <Tab title="Complete" icon="check-circle">
+    You captured the expected artifact set and verified hashes for every file.
+  </Tab>
+  <Tab title="Partial" icon="alert-triangle">
+    You captured some data, but one or more sources were unavailable or incomplete.
+  </Tab>
+  <Tab title="Missing" icon="x-circle">
+    You expected the artifact but could not collect it, so you record the reason explicitly.
+  </Tab>
+</Tabs>
+
+## Chain of custody basics
+
+Chain of custody is the record of who handled the evidence, when they handled it, and what they did with it. Even a simple workflow benefits from this discipline because it reduces ambiguity and supports later review.
+
+At minimum, record the collector, time of export, storage location, and any handoffs. If you move evidence between systems, note the transfer method and the person who received it. You do not need a legal template to get started, but you do need a consistent habit.
+
+### Practical guidance
+
+1. Identify the case before you collect anything.
+2. Record the source device and the purpose of the collection.
+3. Keep the preserved bundle unchanged after hashing.
+4. Document every export, copy, and transfer.
+5. Recheck the manifest when you reopen the case.
+
+## Exporting preserved artifacts
+
+When you export preserved artifacts, package the files so they remain easy to verify later. A good export includes the artifacts themselves, the manifest, and a short summary of what the bundle contains.
+
+If you share the bundle with another person or team, include a readme that explains the case ID, the collection date, and any limitations. That lets the next reviewer understand the contents without guessing.
+
+<Expandable title="What to include in an export bundle" default-open="false">
+  
+A practical bundle often contains:
+- the evidence files
+- a SHA-256 manifest
+- a short case summary
+- a list of coverage states
+- any reviewer notes
+
+Keep the format simple so it can be reopened later without special handling.
+
+</Expandable>
+
+### Example export structure
+
+```text
+CASE-2026-0042/
+├── README.txt
+├── evidence-manifest.sha256
+├── device-info.json
+├── unified-logs.txt
+├── packet-capture.pcapng
+└── notes/
+    └── collection-summary.md
+```
+
+<Columns cols={3}>
+  <Card title="Start Small" icon="book-open" href="#overview">
+    Use one clear case per session until your workflow is stable.
+  </Card>
+  <Card title="Verify Integrity" icon="shield" href="#sha-256-manifests">
+    Recompute hashes after every export and compare them with the manifest.
+  </Card>
+  <Card title="Document Gaps" icon="help-circle" href="#coverage-states">
+    Explain what you could not collect so the record stays honest.
+  </Card>
+</Columns>
+
+## Example checklist
+
+Use this checklist as a starting point for your own process:
+
+- Create a unique case ID.
+- Collect only the artifacts that match the case scope.
+- Generate a SHA-256 manifest.
+- Record coverage states for every source.
+- Document handoffs and storage locations.
+- Export the preserved bundle with a summary file.
+
+<Callout kind="success">
+  A defensible workflow is simple, repeatable, and transparent. If another person can reproduce your steps from the notes alone, your preservation process is on the right track.
+</Callout>

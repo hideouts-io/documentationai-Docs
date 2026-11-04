@@ -1,0 +1,182 @@
+---
+title: Apps Guide
+description: Explore the core Hideouts apps and what each one is designed to do. Use this guide to choose the right tool for security posture, diagnostics, forensics, or network analysis.
+---
+
+## Overview
+
+Hideouts is an independent macOS and iOS security lab that helps you inspect what devices are doing, then turn that observation into evidence you can trust. This starter guide explains the main app categories so you can pick the right tool for posture checks, diagnostics, forensics, or network analysis.
+
+Use this page as a starting point for organizing your own app documentation. It is intentionally generic, so you can adapt the examples to your product and workflow.
+
+<Callout kind="info">
+
+This is a starter kit template. Replace the examples with your own app names, workflows, and terminology as your documentation evolves.
+
+</Callout>
+
+## App categories
+
+The Hideouts ecosystem fits into four practical categories. Each one supports a different stage of investigation or device work, and the best choice depends on what you need to observe.
+
+<Columns cols={2}>
+  <Card title="Security posture" icon="shield" href="/quickstart">
+    Check device state, policy drift, and risk signals before you make changes.
+  </Card>
+  <Card title="Forensics and evidence" icon="database" href="/changelog">
+    Capture logs, backups, and artifacts in a way that supports later review.
+  </Card>
+  <Card title="Network analysis" icon="zap" href="/quickstart">
+    Observe packet activity, endpoints, and traffic patterns from a trusted connection.
+  </Card>
+  <Card title="Diagnostics and developer tools" icon="settings" href="/quickstart">
+    Run guided checks, inspect app bundles, and troubleshoot device behavior.
+  </Card>
+</Columns>
+
+## Choose the right tool
+
+A simple decision path can save time. Start with the question below, then move toward the category that matches your goal.
+
+<Steps>
+  <Step title="Identify the outcome" icon="help-circle">
+    Decide whether you need posture validation, evidence collection, traffic inspection, or device troubleshooting.
+  </Step>
+  <Step title="Select the least invasive tool" icon="shield">
+    Use the app that observes the smallest useful set of signals. That keeps your workflow focused and easier to explain.
+  </Step>
+  <Step title="Capture results" icon="database">
+    Export notes, logs, or structured outputs so you can review them later or share them with your team.
+  </Step>
+  <Step title="Repeat with context" icon="refresh-cw">
+    Re-run the workflow after a device change, update, or incident to compare results over time.
+  </Step>
+</Steps>
+
+## Common workflows
+
+Many teams use a layered workflow: first confirm posture, then gather evidence, and finally inspect the network or app state in more detail. The examples below show how a documentation set can map tools to outcomes.
+
+<CodeGroup tabs="macOS,Shell,Python">
+  ```javascript
+const device = {
+  name: "Taylor's MacBook Pro",
+  status: "review needed",
+  category: "security posture"
+};
+
+console.log(`Review ${device.name} before making changes.`);
+  ```
+
+  ```bash
+echo "Collecting a device report for Taylor's MacBook Pro"
+echo "Next: review posture, logs, and network findings"
+  ```
+
+  ```python
+device_name = "Taylor's MacBook Pro"
+status = "review needed"
+print(f"Collecting evidence for {device_name} with status {status}")
+  ```
+</CodeGroup>
+
+## App examples by use case
+
+<Tabs>
+  <Tab title="Security posture" icon="shield">
+
+    Use this category when you want a current view of device readiness, configuration drift, or policy checks. The output should help you answer whether the device is ready for work.
+
+    - Check signed software and trusted state
+    - Review configuration changes
+    - Confirm the device matches your expected baseline
+
+  </Tab>
+  <Tab title="Forensics" icon="database">
+
+    Use this category when you need durable evidence. Focus on artifacts, chain of custody, and repeatable capture steps.
+
+    - Collect logs and backups
+    - Preserve timestamps where possible
+    - Store results in a reviewable case format
+
+  </Tab>
+  <Tab title="Network analysis" icon="zap">
+
+    Use this category when you need to understand traffic or connectivity behavior. Keep the workflow focused on what the device sends and receives.
+
+    - Inspect connection patterns
+    - Capture packets during a known event
+    - Compare observations before and after a change
+
+  </Tab>
+  <Tab title="Diagnostics" icon="settings">
+
+    Use this category when you need to troubleshoot developer or device issues. Prioritize actionable checks over broad scanning.
+
+    - Run guided diagnostics
+    - Inspect app bundles and build metadata
+    - Validate device services and logs
+
+  </Tab>
+</Tabs>
+
+## How to document each app
+
+A consistent page structure makes your docs easier to scan. You can reuse the same outline for every app and only change the details.
+
+1. Explain the job the app does.
+2. List the signals or artifacts it observes.
+3. Describe the main output format.
+4. Add one realistic example.
+5. Note any limitations or safety considerations.
+
+<Callout kind="tip">
+
+If you document a workflow that touches a live device, explain what changes, what stays read-only, and what the user should confirm before proceeding.
+
+</Callout>
+
+## Advanced notes
+
+Some apps may overlap in purpose, especially when a workflow combines evidence gathering with device diagnostics. When that happens, describe the boundary clearly so readers know which tool to use first.
+
+<Expandable title="What should every app page include?" default-open="true">
+
+Each app page should include a short purpose statement, a list of capabilities, a sample result, and a note about when to use it instead of a similar tool.
+
+</Expandable>
+
+<Expandable title="How should you write examples?" default-open="false">
+
+Use realistic names, device types, and outcomes. Prefer examples that show the reader what to expect, such as a status summary, an export file, or a timestamped report.
+
+</Expandable>
+
+## Suggested documentation layout
+
+If you are building out a full app reference, this layout works well for each entry:
+
+| Section | Purpose |
+|---------|---------|
+| Overview | Explain what the app does |
+| Best for | Describe the primary use case |
+| Inputs | List the data or access it needs |
+| Output | Show what the user receives |
+| Workflow | Provide the steps to use it |
+| Notes | Add limits, risks, or dependencies |
+
+Use that structure consistently so readers can compare apps quickly. If you later add screenshots, diagrams, or command examples, keep the same section order across all pages.
+
+## Next steps
+
+After this guide, create one page per app and link them from a category index. You can also add onboarding content that shows how to move from a posture check to evidence collection without switching mental models.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="book-open" href="/quickstart" horizontal>
+    Learn how to set up your first workflow.
+  </Card>
+  <Card title="Introduction" icon="arrow-right" href="/introduction" horizontal>
+    Review the documentation structure and navigation model.
+  </Card>
+</Columns>
